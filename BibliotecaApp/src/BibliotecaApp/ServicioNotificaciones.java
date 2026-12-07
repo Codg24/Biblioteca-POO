@@ -26,7 +26,7 @@ public class ServicioNotificaciones {
 				huboAvisos = true;
 			}
 		}
-		// Devuelve true si se mostros algun aviso
+		// Devuelve true si se mostro algun aviso
 		return huboAvisos;
 	}
 	// Notifica al usuario que estaba esperando en reserva que el material ya esta disponible

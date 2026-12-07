@@ -33,7 +33,7 @@ public class ServicioPrestamos {
 		return u.prestamosActivos().stream().anyMatch(p -> p.getMaterial() != null && p.getMaterial().getId().equals(m.getId()));
 	}
 
-	// Evalua la cola de reservas pendientes para saber si el material esta apartado para otros usuarios
+	// Revisa la cola de reservas pendientes para saber si el material esta apartado para otros usuarios
 	public boolean estaReservado(Usuario u, Material m) {
 		// Obtiene las reservas pendientes del material en orden de llegada
 		List<Reserva> cola = this.reservas.stream().filter(r -> r.getMaterial().getId().equals(m.getId()) && r.getEstado() == EstadoReserva.PENDIENTE).collect(Collectors.toList());
@@ -171,7 +171,7 @@ public class ServicioPrestamos {
 
 		// No puede reservar si el usuario tiene multas, el material es de consulta o si ya lo tiene prestado
 		if (u.deudaTotal() > 0) {
-			throw new ReservaInvalidaException("El usuario tiene multas pendientes por pagar");
+			throw new ReservaInvalidaException("El usuario tiene multas pendientes");
 		}
 
 		if (!m.esReservable()) {
@@ -198,9 +198,7 @@ public class ServicioPrestamos {
 		}
 
 		// Evita que un mismo usuario duplique su reserva
-		boolean reservado = this.reservas.stream().anyMatch(r -> r.getUsuario().getId().equals(u.getId()) &&
-				r.getMaterial().getId().equals(m.getId()) && r.getEstado() == EstadoReserva.PENDIENTE);
-
+		boolean reservado = this.reservas.stream().anyMatch(r -> r.getUsuario().getId().equals(u.getId()) &&r.getMaterial().getId().equals(m.getId()) && r.getEstado() == EstadoReserva.PENDIENTE);
 		if (reservado) {
 			throw new ReservaInvalidaException("El usuario ya reservo este material");
 		}
@@ -226,7 +224,7 @@ public class ServicioPrestamos {
 		this.reservas.stream().filter(r -> r.getMaterial().getId().equals(m.getId()) && r.getEstado() == EstadoReserva.PENDIENTE).findFirst().ifPresent(r -> this.servicioNotificaciones.notificarDisponibilidad(r));
 	}
 	
-	// Extiende 7 dias el vencimiento si el prestamo está vigente, sin multas, dentro del límite y sin reservas en espera
+	// Extiende 7 dias el vencimiento si el prestamo esta vigente, sin multas, dentro del límite y sin reservas en espera
 	public void renovarPrestamo(Prestamo p) throws PrestamoInvalidoException {
 		if (p == null || !p.isActivo()) {
 			throw new PrestamoInvalidoException("No se puede renovar el prestamo");

@@ -35,7 +35,7 @@ abstract class MaterialFisico extends Material implements Prestable{
 		}
 		return disponibles;
 	}
-	
+	// Regresa el primer ejemplar disponible en la lista
 	public Ejemplar obtenerDisponible() {
 		for(Ejemplar e: ejemplares) {
 			if(e.isDisponible()) {

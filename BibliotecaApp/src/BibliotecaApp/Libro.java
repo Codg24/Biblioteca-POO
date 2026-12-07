@@ -51,7 +51,7 @@ public class Libro extends MaterialFisico {
 	public boolean esReservable() {
 		return !this.soloConsulta;
 	}
-	// Es prestable cuando no es de consulta y haya ejemplares
+	// Es prestable cuando no es de consulta y hay ejemplares
 	@Override
 	public boolean esPrestable() {
 		return !this.soloConsulta && super.esPrestable();

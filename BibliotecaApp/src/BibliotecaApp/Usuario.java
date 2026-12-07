@@ -12,6 +12,7 @@ public class Usuario extends Persona{
 	private List<Prestamo> prestamos;
 	private List<Reserva> reservas;
 	
+	//Valida el limite de prestamos que debe ser al menos 1
 	public Usuario(String nombre, String email, String password, int limite) throws UsuarioInvalidoException {
 		super(String.format("US-%06d", ++contid), nombre, email, password);
 		if (limite <= 0) {

@@ -5,7 +5,7 @@ import java.util.Collections;
 import java.util.List;
 import java.util.stream.Collectors;
 
-// Clase central que administra el catalogo, los usuarios y conecta los servicios
+// Clase que administra el catalogo, los usuarios y conecta los servicios
 public class GestorBiblioteca {
 	private List<Material> catalogo;
 	private List<Persona> usuarios;
@@ -72,7 +72,7 @@ public class GestorBiblioteca {
 		this.usuarios.add(p);
 	}
 	
-	// Busca un material que tenga exactamente el ID
+	// Busca un material que tenga el ID buscado
 	public Material buscarPorId(String id) {
 		if (id == null || id.trim().isEmpty()) {
 			return null;

@@ -15,7 +15,7 @@ public class Main {
 
 		boolean salir = false;
 		while (!salir) {
-			System.out.println("\n--- BIBLIOTECA ---");
+			System.out.println("\n---BIBLIOTECA---");
 			System.out.println("1. Iniciar sesion");
 			System.out.println("2. Registrarse");
 			System.out.println("3. Ver catalogo");
@@ -90,7 +90,7 @@ public class Main {
 	private static void menuUsuario(Usuario u) {
 		boolean cerrarSesion = false;
 		while (!cerrarSesion) {
-			System.out.println("\n--- MENU USUARIO ---");
+			System.out.println("\n---MENU USUARIO---");
 			System.out.println("1. Buscar material por Titulo o Autor/Director");
 			System.out.println("2. Buscar catalogo por tipo");
 			System.out.println("3. Solicitar prestamo");
@@ -146,7 +146,7 @@ public class Main {
 	private static void menuBibliotecario(Bibliotecario b) {
 		boolean cerrarSesion = false;
 		while (!cerrarSesion) {
-			System.out.println("\n--- MENU BIBLIOTECARIO ---");
+			System.out.println("\n---MENU BIBLIOTECARIO---");
 			System.out.println("1. Ver catalogo");
 			System.out.println("2. Registrar nuevo material");
 			System.out.println("3. Agregar ejemplar fisico a material existente");
@@ -230,7 +230,7 @@ public class Main {
 		filtrados.forEach(System.out::println);
 	}
 
-	// Manda al formulario de registro segun el tipo de material elegido
+	// Manda al menu de registro segun el tipo de material elegido
 	private static void registrarMaterialMenu(Bibliotecario b) {
 		System.out.println("\n---REGISTRAR---");
 		System.out.println("1. Libro");
@@ -274,11 +274,11 @@ public class Main {
 			System.out.println("El catalogo esta vacio");
 			return;
 		}
-		System.out.println("\n--- CATALOGO ---");
+		System.out.println("\n---CATALOGO---");
 		lista.forEach(System.out::println);
 	}
 
-	// Busca coincidencias del catalogo ya sea por titulo como por autor, director o narrador
+	// Busca coincidencias del catalogo ya sea por titulo o como por autor, director o narrador
 	private static void buscarEnCatalogo() {
 		System.out.print("Escriba Titulo o Autor/Director: ");
 		String q = sc.nextLine().trim();
@@ -313,7 +313,7 @@ public class Main {
 
 		try {
 			Prestamo p;
-			String enlaceDigital = null;
+			String enlace = null;
 
 			// Si es fisico verifica que no sea solo consulta, tenga copias y toma una libre y si no hay ofrece una reserva
 			if (m instanceof MaterialFisico) {
@@ -339,15 +339,15 @@ public class Main {
 					ofrecerReserva(u, m, "No hay licencias disponibles");
 					return;
 				}
-				enlaceDigital = md.generarEnlace();
+				enlace = md.generarEnlace();
 				p = gestor.getServicioPrestamos().procesarPrestamo(u, md);
 			} else {
 				System.out.println("Tipo de material desconocido");
 				return;
 			}
 			System.out.println("Prestamo aprobado");
-			if (enlaceDigital != null) {
-				System.out.println("URL: " + enlaceDigital);
+			if (enlace != null) {
+				System.out.println("URL: " + enlace);
 			}
 		} catch (PrestamoInvalidoException e) {
 			System.out.println("No se pudo realizar el prestamo: " + e.getMessage());
